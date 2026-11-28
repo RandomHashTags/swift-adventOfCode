@@ -16,6 +16,12 @@ let solutionDay12:Advent2026Day12? = try await printSolution()
 
 func printSolution<T: AdventDayProtocol>() async throws(AdventError) -> T? {
     let solution = try await T.solve()
-    print("AOC\(T.year): solution to \(T.day) took \(solution.elapsed): \(solution.prettyDescription())")
+
+    #if DEBUG
+    print("AOC\(T.year) (debug): solution to \(T.day) took \(solution.elapsed): \(solution.prettyDescription())")
+    #else
+    print("AOC\(T.year) (release): solution to \(T.day) took \(solution.elapsed): \(solution.prettyDescription())")
+    #endif
+
     return nil
 }
