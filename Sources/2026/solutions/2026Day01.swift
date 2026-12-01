@@ -14,8 +14,11 @@ extension Advent2026Day01 {
         guard let string = String(data: data, encoding: .utf8) else { throw .malformedData }
         let now = ContinuousClock.now
         var occurrences = [Int:Int]()
-        for number in string.split(separator: "\n") {
+        var startIndex = string.startIndex
+        while startIndex < string.endIndex {
+            let number = string[startIndex..<string.index(startIndex, offsetBy: 3)]
             occurrences[Int(number)!, default: 0] += 1
+            startIndex = string.index(startIndex, offsetBy: 4, limitedBy: string.endIndex) ?? string.endIndex
         }
         var sorted = occurrences.sorted(by: { $0.value <= $1.value })
         let mostCommon3IdsMultipliedTogether = sorted.removeLast().key * sorted.removeLast().key * sorted.removeLast().key
