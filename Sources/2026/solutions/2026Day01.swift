@@ -13,13 +13,13 @@ extension Advent2026Day01 {
         guard let data = Self.day.data(filePath: #filePath) else { throw .missingDataFile }
         guard let string = String(data: data, encoding: .utf8) else { throw .malformedData }
         let now = ContinuousClock.now
-        var occurrences = [Substring:Int]()
+        var occurrences = [Int:Int]()
         for number in string.split(separator: "\n") {
-            occurrences[number, default: 0] += 1
+            occurrences[Int(number)!, default: 0] += 1
         }
         var sorted = occurrences.sorted(by: { $0.value <= $1.value })
-        let mostCommon3IdsMultipliedTogether = Int(sorted.removeLast().key)! * Int(sorted.removeLast().key)! * Int(sorted.removeLast().key)!
-        let leastCommon3IdsMultipliedTogether = Int(sorted[0].key)! * Int(sorted[1].key)! * Int(sorted[2].key)!
+        let mostCommon3IdsMultipliedTogether = sorted.removeLast().key * sorted.removeLast().key * sorted.removeLast().key
+        let leastCommon3IdsMultipliedTogether = sorted[0].key * sorted[1].key * sorted[2].key
         let elapsed = ContinuousClock.now - now
         return .init(
             elapsed: elapsed,
