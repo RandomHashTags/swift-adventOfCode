@@ -13,8 +13,9 @@ extension Advent2026Day03 {
         guard let data = Self.day.data(filePath: #filePath) else { throw .missingDataFile }
         let now = ContinuousClock.now
         // TODO: implement solution
+        let elapsed = ContinuousClock.now - now
         return .init(
-            elapsed: ContinuousClock.now - now
+            elapsed: elapsed
         )
     }
 }
@@ -25,7 +26,7 @@ extension Advent2026Day03 {
         package let elapsed:ContinuousClock.Duration
 
         package func prettyDescription() -> String {
-            return "// TODO: fixme"
+            return "(part1: X, part2: Y)"
         }
     }
 }
