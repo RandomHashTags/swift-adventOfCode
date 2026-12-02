@@ -49,7 +49,7 @@ extension Advent2026Day02 {
     }
 }
 
-// MARK: Solution
+// MARK: Waypoint
 extension Advent2026Day02 {
     enum Waypoint: Character, Sendable {
         case red = "r"
@@ -79,7 +79,10 @@ extension Advent2026Day02 {
             return nextPos > pos ? nextPos - pos : (6 - pos) + nextPos
         }
     }
+}
 
+// MARK: Solution
+extension Advent2026Day02 {
     package struct Solution: SolutionProtocol, ~Copyable {
         package let elapsed:ContinuousClock.Duration
         package let distanceTraveled:Int
