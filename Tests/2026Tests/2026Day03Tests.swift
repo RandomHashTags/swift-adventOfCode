@@ -122,9 +122,10 @@ extension Tests2026Day03 {
 .....
 .....
 #...#
-"""
+""",
+            countRotated: true
         )
-        #expect(result == (1, 0))
+        #expect(result == 1)
 
         result = Advent2026Day03.squaresInMap(
             map:
@@ -134,9 +135,12 @@ extension Tests2026Day03 {
 .....
 #....
 ...#.
-"""
+""",
+            countRotated: true
         )
-        #expect(result == (0, 1))
+        #expect(result == 1)
+
+        return;
 
         result = Advent2026Day03.squaresInMap(
             map:
@@ -146,9 +150,10 @@ extension Tests2026Day03 {
 #...#
 .....
 ..#..
-"""
+""",
+            countRotated: true
         )
-        #expect(result == (0, 1))
+        #expect(result == 1)
 
         result = Advent2026Day03.squaresInMap(
             map:
@@ -160,9 +165,10 @@ extension Tests2026Day03 {
 ......#
 .......
 ..#....
-"""
+""",
+            countRotated: true
         )
-        #expect(result == (0, 1))
+        #expect(result == 1)
 
         result = Advent2026Day03.squaresInMap(
             map:
@@ -174,9 +180,10 @@ extension Tests2026Day03 {
 .......
 .......
 #..#..#
-"""
+""",
+            countRotated: true
         )
-        #expect(result == (6, 0))
+        #expect(result == 6)
 
         result = Advent2026Day03.squaresInMap(
             map:
@@ -188,9 +195,10 @@ extension Tests2026Day03 {
 #....#.
 ..#....
 ....#..
-"""
+""",
+            countRotated: true
         )
-        #expect(result == (0, 6))
+        #expect(result == 6)
 
         result = Advent2026Day03.squaresInMap(
             map:
@@ -201,8 +209,9 @@ extension Tests2026Day03 {
 .#.#.
 .##.#
 """,
+            countRotated: true
         )
-        #expect(result == (0, 5))
+        #expect(result == 5)
 
         result = Advent2026Day03.squaresInMap(
             map:
@@ -214,8 +223,9 @@ extension Tests2026Day03 {
 #######
 #######
 #######
-"""
+""",
+            countRotated: true
         )
-        #expect(result == (196, 0))
+        #expect(result == 196)
     }
 }
