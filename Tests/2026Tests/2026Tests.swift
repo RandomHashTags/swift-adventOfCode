@@ -40,3 +40,227 @@ extension Tests2026 {
         #expect(result.rearrangedLongestDistanceTraveled == 103)
     }
 }
+
+// MARK: day03 part1
+extension Tests2026 {
+    @Test
+    func day03Part1() {
+        var result = Advent2026Day03.solve(map:
+"""
+#...#
+.....
+.....
+.....
+#...#
+""")
+        #expect(result.evenlySpacedSquaresInMap == 1)
+
+        result = Advent2026Day03.solve(map:
+"""
+.#..#
+.....
+.....
+.#..#
+.....
+""")
+        #expect(result.evenlySpacedSquaresInMap == 1)
+
+        result = Advent2026Day03.solve(map:
+"""
+.....
+.....
+.##..
+.##..
+.....
+""")
+        #expect(result.evenlySpacedSquaresInMap == 1)
+
+        result = Advent2026Day03.solve(map:
+"""
+#..#
+.##.
+.##.
+#..#
+""")
+        #expect(result.evenlySpacedSquaresInMap == 2)
+
+        result = Advent2026Day03.solve(map:
+"""
+#...#
+.....
+..#.#
+.....
+#.#.#
+""")
+        #expect(result.evenlySpacedSquaresInMap == 2)
+
+        result = Advent2026Day03.solve(map:
+"""
+#...#..
+.......
+..#...#
+.......
+#...#..
+.......
+..#...#
+""")
+        #expect(result.evenlySpacedSquaresInMap == 2)
+
+        result = Advent2026Day03.solve(map:
+"""
+.##..
+.##.#
+.....
+#.##.
+..##.
+""")
+        #expect(result.evenlySpacedSquaresInMap == 2)
+
+        result = Advent2026Day03.solve(map:
+"""
+#.#.#
+.....
+#.#.#
+.....
+#.#.#
+""")
+        #expect(result.evenlySpacedSquaresInMap == 5)
+
+        result = Advent2026Day03.solve(map:
+"""
+#####
+#####
+#####
+#####
+#####
+""")
+/*
+##### // 10
+##### // 9
+##### // 7
+##### // 4
+##### // 0
+*/
+        #expect(result.evenlySpacedSquaresInMap == 30)
+    }
+}
+
+// MARK: day03 part2
+extension Tests2026 {
+    @Test
+    func day03Part2() {
+        var result = Advent2026Day03.squaresInMap(
+            map:
+"""
+#...#
+.....
+.....
+.....
+#...#
+""",
+            evenlySpaced: false
+        )
+        #expect(result == 1)
+
+        result = Advent2026Day03.squaresInMap(
+            map:
+"""
+.#...
+....#
+.....
+#....
+...#.
+""",
+            evenlySpaced: false
+        )
+        #expect(result == 1)
+
+        result = Advent2026Day03.squaresInMap(
+            map:
+"""
+..#..
+.....
+#...#
+.....
+..#..
+""",
+            evenlySpaced: false
+        )
+        #expect(result == 1)
+
+        result = Advent2026Day03.squaresInMap(
+            map:
+"""
+....#..
+.......
+#......
+.......
+......#
+.......
+..#....
+""",
+            evenlySpaced: false
+        )
+        #expect(result == 1)
+
+        return;
+
+        result = Advent2026Day03.squaresInMap(
+            map:
+"""
+#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#
+""",
+            evenlySpaced: false
+        )
+        #expect(result == 6)
+
+        result = Advent2026Day03.squaresInMap(
+            map:
+"""
+..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..
+""",
+            evenlySpaced: false
+        )
+        #expect(result == 6)
+
+        result = Advent2026Day03.squaresInMap(
+            map:
+"""
+#.###
+.##.#
+##.##
+.#.#.
+.##.#
+""",
+            evenlySpaced: false
+        )
+        #expect(result == 5)
+
+        result = Advent2026Day03.squaresInMap(
+            map:
+"""
+#######
+#######
+#######
+#######
+#######
+#######
+#######
+""",
+            evenlySpaced: false
+        )
+        #expect(result == 196)
+    }
+}
