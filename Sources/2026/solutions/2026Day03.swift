@@ -24,156 +24,66 @@ extension Advent2026Day03 {
             gridUnalignedSquaresInMap: squaresInMap.unaligned
         )
     }
-    package static func squaresInMap(
-        map: String
+    
+    package static func squaresInMap(map: String) -> (aligned: Int, unaligned: Int) {
+        var lineCount = 0
+        for char in map {
+            if char == "\n" {
+                break
+            }
+            lineCount += 1
+        }
+        return squares(
+            lineCount: lineCount,
+            trees: map.treesInMap()
+        )
+    }
+
+    package static func squares(
+        lineCount: Int,
+        trees: Set<Tree>
     ) -> (aligned: Int, unaligned: Int) {
-        let lines = map.split(separator: "\n")
-        let lineCount = lines[0].count + 1
-        var lineIndex = 0
-        var alignedSquares = 0
-        var unalignedSquares = 0
-        for topLeftCornerIndex in map.indices {
-            if map.isTree(topLeftCornerIndex) {
-                alignedSquares += findGridAlignedSquares(
-                    map: map,
-                    lines: lines,
-                    lineCount: lineCount,
-                    lineIndex: lineIndex,
-                    topLeftCornerIndex: topLeftCornerIndex
-                )
-                unalignedSquares += findRotatedSquares(
-                    map: map,
-                    lines: lines,
-                    lineCount: lineCount,
-                    lineIndex: lineIndex,
-                    topLeftCornerIndex: topLeftCornerIndex
-                )
-            } else if map[topLeftCornerIndex] == "\n" {
-                lineIndex += 1
-            }
-        }
-        return (alignedSquares, unalignedSquares)
-    }
-}
-
-// MARK: find aligned
-extension Advent2026Day03 {
-    package static func findGridAlignedSquares(
-        map: String,
-        lines: [Substring],
-        lineCount: Int,
-        lineIndex: Int,
-        topLeftCornerIndex: String.Index
-    ) -> Int {
-        guard lineIndex != lines.count-1 else { return 0 }
-        var squares = 0
-        for offset in 1..<lineCount {
-            let limit = map.index(before: map.index(map.startIndex, offsetBy: (lineIndex+1) * lineCount))
-            guard let topRightCornerIndex = map.index(
-                topLeftCornerIndex,
-                offsetBy: offset,
-                limitedBy: limit
-            ) else { continue }
-
-            guard map.isTree(topRightCornerIndex) else { continue }
-            // 2 corners detected
-            //print("has topRightCornerIndex;lineCount=\(lineCount);offset=\(offset)")
-
-            guard map.isSquare(
-                offset: lineCount * offset,
-                topLeftCornerIndex: topLeftCornerIndex,
-                topRightCornerIndex: topRightCornerIndex
-            ) else {
-                continue
-            }
-            squares += 1
-        }
-        //print("lineIndex=\(lineIndex);squares=\(squares)")
-        return squares
-    }
-}
-
-// MARK: find rotated
-extension Advent2026Day03 {
-    package static func findRotatedSquares(
-        map: String,
-        lines: [Substring],
-        lineCount: Int,
-        lineIndex: Int,
-        topLeftCornerIndex: String.Index
-    ) -> Int {
-        guard lineIndex != lines.count-1 else { return 0 }
-        var squares = 0
-        for offset in 1..<lineCount {
-            let rotationOffset = lineCount + 1
-            guard let topRightCornerIndex = map.index(
-                topLeftCornerIndex,
-                offsetBy: rotationOffset * offset,
-                limitedBy: map.index(before: map.endIndex)
-            ) else { continue }
-
-            guard map.isTree(topRightCornerIndex) else { continue }
-            // 2 corners detected
-            //print("has topRightCornerIndex;lineCount=\(lineCount);offset=\(offset)")
-
-            inner: for horizontalOffset in 1..<lines.count {
-                guard map.isSquare(
-                    offset: horizontalOffset * lineCount,
-                    topLeftCornerIndex: topLeftCornerIndex,
-                    topRightCornerIndex: topRightCornerIndex
-                ) else {
-                    continue
+        var aligned = 0
+        for tree in trees {
+            for offset in 1..<lineCount {
+                if     trees.contains(.init(x: tree.x,          y: tree.y + offset))
+                    && trees.contains(.init(x: tree.x + offset, y: tree.y))
+                    && trees.contains(.init(x: tree.x + offset, y: tree.y + offset))
+                {
+                    aligned += 1
                 }
-                squares += 1
-                break inner
             }
         }
-        //print("lineIndex=\(lineIndex);squares=\(squares)")
-        return squares
+
+        var unaligned = 0
+        return (aligned, unaligned)
     }
 }
 
 // MARK: string extensions
 extension String {
-    func isTree(_ index: String.Index) -> Bool {
-        return self[index] == "#"
-    }
-
-    func isSquare(
-        offset: Int,
-        topLeftCornerIndex: String.Index,
-        topRightCornerIndex: String.Index
-    ) -> Bool {
-        guard let bottomLeftCornerIndex = index(
-            topLeftCornerIndex,
-            offsetBy: offset,
-            limitedBy: endIndex
-        ), isTree(bottomLeftCornerIndex) else { return false }
-        // 3 corners detected
-        //print("has bottomLeftCornerIndex")
-
-        guard let bottomRightCornerIndex = index(
-            topRightCornerIndex,
-            offsetBy: offset,
-            limitedBy: endIndex
-        ) else { return false }
-        return isTree(bottomRightCornerIndex)
-    }
-
-    /// - Returns: Offset of next tree from `index`.
-    func nextTreeIndex(after index: String.Index) -> Int? {
-        guard var i = self.index(index, offsetBy: 1, limitedBy: endIndex) else { return nil }
-        var offset = 1
-        while i < endIndex {
-            if isTree(i) {
-                return offset
-            }
-            if let next = self.index(i, offsetBy: 1, limitedBy: endIndex) {
-                i = next
-                offset += 1
+    func treesInMap() -> Set<Advent2026Day03.Tree> {
+        var trees = Set<Advent2026Day03.Tree>()
+        var x = -1
+        var y = 0
+        for char in self {
+            x += 1
+            if char == "#" {
+                trees.insert(.init(x: x, y: y))
+            } else if char == "\n" {
+                x = -1
+                y += 1
             }
         }
-        return nil
+        return trees
+    }
+}
+
+// MARK: Tree
+extension Advent2026Day03 {
+    package struct Tree: Sendable, Hashable {
+        package let x:Int
+        package let y:Int
     }
 }
 
