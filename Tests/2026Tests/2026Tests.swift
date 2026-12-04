@@ -40,3 +40,27 @@ extension Tests2026 {
         #expect(result.rearrangedLongestDistanceTraveled == 103)
     }
 }
+
+// MARK: day04
+extension Tests2026 {
+    @Test
+    func day04() {
+        var result = Advent2026Day04.solvePart1(barcodeList: "rgbrgbrgbr\n")
+        #expect(result == 3)
+
+        result = Advent2026Day04.solvePart1(barcodeList: "?rv\n")
+        #expect(result == 2)
+
+        result = Advent2026Day04.solvePart1(barcodeList: "o??v???y\n")
+        #expect(result == 5)
+
+        result = Advent2026Day04.solvePart1(barcodeList: "??bg?v??\n")
+        #expect(result == 4)
+
+        result = Advent2026Day04.solvePart1(barcodeList: "??b?????\n")
+        #expect(result == 1)
+
+        result = Advent2026Day04.solvePart1(barcodeList: "???\n")
+        #expect(result == 1)
+    }
+}
