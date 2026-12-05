@@ -45,35 +45,8 @@ extension Advent2026Day05 {
 
     package static func solvePart2(buttons: [MicrowaveButton]) -> Int {
         var uniqueNumbers = Set<Int>()
-
-        /*var microwave = Microwave()
-        something(microwave: &microwave, buttons: buttons, uniqueNumbers: &uniqueNumbers)*/
-
-        for button1 in buttons {
-            for button2 in buttons {
-                for button3 in buttons {
-                    for button4 in buttons {
-                        for button5 in buttons {
-                            for button6 in buttons {
-                                var microwave = Microwave()
-                                microwave.pressPart2(button1)
-                                uniqueNumbers.insert(microwave.currentValue)
-                                microwave.pressPart2(button2)
-                                uniqueNumbers.insert(microwave.currentValue)
-                                microwave.pressPart2(button3)
-                                uniqueNumbers.insert(microwave.currentValue)
-                                microwave.pressPart2(button4)
-                                uniqueNumbers.insert(microwave.currentValue)
-                                microwave.pressPart2(button5)
-                                uniqueNumbers.insert(microwave.currentValue)
-                                microwave.pressPart2(button6)
-                                uniqueNumbers.insert(microwave.currentValue)
-                            }
-                        }
-                    }
-                }
-            }
-        }
+        var microwave = Microwave()
+        something(microwave: &microwave, buttons: buttons, uniqueNumbers: &uniqueNumbers)
         // sum of every number reachable in at most three button presses
         return uniqueNumbers.reduce(0, +)
     }
@@ -85,13 +58,14 @@ extension Advent2026Day05 {
         buttons: [MicrowaveButton],
         uniqueNumbers: inout Set<Int>
     ) {
-        while microwave.displayedValue.utf8Span.count <= 4 {
+        while !Task.isCancelled && microwave.displayedValue.utf8Span.count <= 4 {
             for button in buttons {
                 var microwave = microwave
                 let pressedResult = microwave.pressedResult(button)
-                if pressedResult.displayed.utf8Span.count <= 4 {
-                    microwave.press(button)
-                    uniqueNumbers.insert(microwave.currentValue)
+                if pressedResult.displayed.utf8Span.count <= 4 && !uniqueNumbers.contains(pressedResult.newValue) {
+                    microwave.displayedValue = pressedResult.displayed
+                    microwave.currentValue = pressedResult.newValue
+                    uniqueNumbers.insert(pressedResult.newValue)
                     something(
                         microwave: &microwave,
                         buttons: buttons,
@@ -99,6 +73,7 @@ extension Advent2026Day05 {
                     )
                 }
             }
+            break
         }
     }
 }
@@ -106,8 +81,8 @@ extension Advent2026Day05 {
 // MARK: microwave
 extension Advent2026Day05 {
     package struct Microwave: Sendable {
-        private(set) var displayedValue = "0"
-        private(set) var currentValue = 0
+        fileprivate(set) var displayedValue = "0"
+        fileprivate(set) var currentValue = 0
     }
 }
 
