@@ -64,3 +64,20 @@ extension Tests2026 {
         #expect(result == 1)
     }
 }
+
+// MARK: day05
+extension Tests2026 {
+    @Test
+    func day05() {
+        let buttons = [
+            Advent2026Day05.MicrowaveButton(id: "9"),
+            .init(id: "*9"),
+            .init(id: "/2"),
+            .init(id: "1->9"),
+            .init(id: "oct"),
+            .init(id: "bksp")
+        ]
+        let result = Advent2026Day05.solvePart1(buttons: buttons)
+        #expect(result == 4268)
+    }
+}
