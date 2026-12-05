@@ -17,7 +17,7 @@ extension Advent2026Day05 {
         })
         let now = ContinuousClock.now
         let part1 = solvePart1(buttons: buttons)
-        let part2 = solvePart2()
+        let part2 = solvePart2(buttons: buttons)
         let elapsed = ContinuousClock.now - now
         return .init(
             elapsed: elapsed,
@@ -43,8 +43,63 @@ extension Advent2026Day05 {
         return uniqueNumbers.reduce(0, +)
     }
 
-    package static func solvePart2() -> Int {
-        return 0 // TODO: implement
+    package static func solvePart2(buttons: [MicrowaveButton]) -> Int {
+        var uniqueNumbers = Set<Int>()
+
+        /*var microwave = Microwave()
+        something(microwave: &microwave, buttons: buttons, uniqueNumbers: &uniqueNumbers)*/
+
+        for button1 in buttons {
+            for button2 in buttons {
+                for button3 in buttons {
+                    for button4 in buttons {
+                        for button5 in buttons {
+                            for button6 in buttons {
+                                var microwave = Microwave()
+                                microwave.pressPart2(button1)
+                                uniqueNumbers.insert(microwave.currentValue)
+                                microwave.pressPart2(button2)
+                                uniqueNumbers.insert(microwave.currentValue)
+                                microwave.pressPart2(button3)
+                                uniqueNumbers.insert(microwave.currentValue)
+                                microwave.pressPart2(button4)
+                                uniqueNumbers.insert(microwave.currentValue)
+                                microwave.pressPart2(button5)
+                                uniqueNumbers.insert(microwave.currentValue)
+                                microwave.pressPart2(button6)
+                                uniqueNumbers.insert(microwave.currentValue)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        // sum of every number reachable in at most three button presses
+        return uniqueNumbers.reduce(0, +)
+    }
+}
+
+extension Advent2026Day05 {
+    static func something(
+        microwave: inout Microwave,
+        buttons: [MicrowaveButton],
+        uniqueNumbers: inout Set<Int>
+    ) {
+        while microwave.displayedValue.utf8Span.count <= 4 {
+            for button in buttons {
+                var microwave = microwave
+                let pressedResult = microwave.pressedResult(button)
+                if pressedResult.displayed.utf8Span.count <= 4 {
+                    microwave.press(button)
+                    uniqueNumbers.insert(microwave.currentValue)
+                    something(
+                        microwave: &microwave,
+                        buttons: buttons,
+                        uniqueNumbers: &uniqueNumbers
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -52,7 +107,6 @@ extension Advent2026Day05 {
 extension Advent2026Day05 {
     package struct Microwave: Sendable {
         private(set) var displayedValue = "0"
-        private(set) var buttonsPressed = [MicrowaveButton]()
         private(set) var currentValue = 0
     }
 }
@@ -60,8 +114,16 @@ extension Advent2026Day05 {
 // MARK: press button
 extension Advent2026Day05.Microwave {
     package mutating func press(_ button: Advent2026Day05.MicrowaveButton) {
-        buttonsPressed.append(button)
         (displayedValue, currentValue) = pressedResult(button)
+    }
+
+    package mutating func pressPart2(_ button: Advent2026Day05.MicrowaveButton) {
+        let pressedResult = pressedResult(button)
+        if pressedResult.displayed.count > 4 {
+            // do nothing
+        } else {
+            (displayedValue, currentValue) = pressedResult
+        }
     }
 
     package func pressedResult(_ button: Advent2026Day05.MicrowaveButton) -> (displayed: String, newValue: Int) {

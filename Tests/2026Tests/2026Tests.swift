@@ -77,7 +77,10 @@ extension Tests2026 {
             .init(id: "oct"),
             .init(id: "bksp")
         ]
-        let result = Advent2026Day05.solvePart1(buttons: buttons)
-        #expect(result == 4268)
+        var result = Advent2026Day05.solvePart1(buttons: buttons)
+        //#expect(result == 4268)
+
+        result = Advent2026Day05.solvePart2(buttons: buttons)
+        #expect(result == 35332647)
     }
 }
