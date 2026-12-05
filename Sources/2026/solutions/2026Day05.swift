@@ -27,6 +27,7 @@ extension Advent2026Day05 {
     }
 
     package static func solvePart1(buttons: [MicrowaveButton]) -> Int {
+        // sum of every number reachable in at most three button presses
         var uniqueNumbers = Set<Int>()
         for button1 in buttons {
             for button2 in buttons {
@@ -39,41 +40,40 @@ extension Advent2026Day05 {
                 }
             }
         }
-        // sum of every number reachable in at most three button presses
         return uniqueNumbers.reduce(0, +)
     }
 
     package static func solvePart2(buttons: [MicrowaveButton]) -> Int {
         var uniqueNumbers = Set<Int>()
         var microwave = Microwave()
-        something(microwave: &microwave, buttons: buttons, uniqueNumbers: &uniqueNumbers)
-        // sum of every number reachable in at most three button presses
+        allUniquePossibleNumbers(
+            microwave: &microwave,
+            buttons: buttons,
+            uniqueNumbers: &uniqueNumbers
+        )
         return uniqueNumbers.reduce(0, +)
     }
 }
 
 extension Advent2026Day05 {
-    static func something(
+    static func allUniquePossibleNumbers(
         microwave: inout Microwave,
         buttons: [MicrowaveButton],
         uniqueNumbers: inout Set<Int>
     ) {
-        while !Task.isCancelled && microwave.displayedValue.utf8Span.count <= 4 {
-            for button in buttons {
-                var microwave = microwave
-                let pressedResult = microwave.pressedResult(button)
-                if pressedResult.displayed.utf8Span.count <= 4 && !uniqueNumbers.contains(pressedResult.newValue) {
-                    microwave.displayedValue = pressedResult.displayed
-                    microwave.currentValue = pressedResult.newValue
-                    uniqueNumbers.insert(pressedResult.newValue)
-                    something(
-                        microwave: &microwave,
-                        buttons: buttons,
-                        uniqueNumbers: &uniqueNumbers
-                    )
-                }
-            }
-            break
+        for button in buttons {
+            let pressedResult = microwave.pressedResult(button)
+            guard pressedResult.displayed.utf8Span.count <= 4 && !uniqueNumbers.contains(pressedResult.newValue) else { continue }
+            uniqueNumbers.insert(pressedResult.newValue)
+            var newMicrowave = Microwave(
+                displayedValue: pressedResult.displayed,
+                currentValue: pressedResult.newValue
+            )
+            allUniquePossibleNumbers(
+                microwave: &newMicrowave,
+                buttons: buttons,
+                uniqueNumbers: &uniqueNumbers
+            )
         }
     }
 }
@@ -92,15 +92,6 @@ extension Advent2026Day05.Microwave {
         (displayedValue, currentValue) = pressedResult(button)
     }
 
-    package mutating func pressPart2(_ button: Advent2026Day05.MicrowaveButton) {
-        let pressedResult = pressedResult(button)
-        if pressedResult.displayed.count > 4 {
-            // do nothing
-        } else {
-            (displayedValue, currentValue) = pressedResult
-        }
-    }
-
     package func pressedResult(_ button: Advent2026Day05.MicrowaveButton) -> (displayed: String, newValue: Int) {
         var newDisplay:String
         switch button.action {
@@ -116,7 +107,7 @@ extension Advent2026Day05.Microwave {
             newDisplay = String(currentValue / v)
         case .replaceAll(let target, let replacement):
             newDisplay = displayedValue.replacing(target, with: replacement)
-        case .replaceDisplayedWithOctal:
+        case .octal:
             newDisplay = String(currentValue, radix: 8)
         case .backspace:
             newDisplay = displayedValue
@@ -145,7 +136,7 @@ extension Advent2026Day05 {
             } else if id.first == "/" {
                 action = .divide(id[id.index(after: id.startIndex)...].int()!)
             } else if id == "oct" {
-                action = .replaceDisplayedWithOctal
+                action = .octal
             } else if id == "bksp" {
                 action = .backspace
             } else if id.contains("->") {
@@ -166,10 +157,10 @@ extension Advent2026Day05.MicrowaveButton {
     package enum Action: Sendable {
         case append(Int)
         case multiply(Int)
-        case divide(Int) // rounded down
+        case divide(Int)
         case replaceAll(String, with: String)
-        case replaceDisplayedWithOctal
-        case backspace // remove last digit of the displayed value
+        case octal
+        case backspace
     }
 }
 
