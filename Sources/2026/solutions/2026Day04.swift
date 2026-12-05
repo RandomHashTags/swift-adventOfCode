@@ -1,5 +1,6 @@
 
 import struct FoundationEssentials.Data
+import OrderedCollections
 import Utilities
 
 package struct Advent2026Day04: AdventDayProtocol {
@@ -38,8 +39,8 @@ extension Advent2026Day04 {
                 }
             } else if char == "\n" {
                 uniqueColors.remove(.illegible)
-                if uniqueColors.count <= 2 {
-                    fewestInstructionsRequiredToReprint += max(1, uniqueColors.count)
+                if uniqueColors.count <= 1 {
+                    fewestInstructionsRequiredToReprint += 1
                 } else {
                     while reprintedBarcode.last == .illegible {
                         reprintedBarcode.removeLast()
