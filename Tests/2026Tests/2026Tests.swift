@@ -84,3 +84,21 @@ extension Tests2026 {
         #expect(result == 35332647)
     }
 }
+
+// MARK: day06
+extension Tests2026 {
+    @Test
+    func day06() {
+        let lights = [
+            7: Advent2026Day06.Light(line: "7-8\n"),
+            6: Advent2026Day06.Light(line: "6-9,8\n"),
+            1: Advent2026Day06.Light(line: "1-4,6\n"),
+            5: Advent2026Day06.Light(line: "5-7,6,2\n"),
+            9: Advent2026Day06.Light(line: "9-2,4\n"),
+            3: Advent2026Day06.Light(line: "3-1\n"),
+            8: Advent2026Day06.Light(line: "8-3\n"),
+        ]
+        var result = Advent2026Day06.solvePart1(lights: lights)
+        #expect(result == 6)
+    }
+}
