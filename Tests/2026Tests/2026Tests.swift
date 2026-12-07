@@ -102,3 +102,22 @@ extension Tests2026 {
         #expect(result == 6)
     }
 }
+
+// MARK: day07
+extension Tests2026 {
+    @Test
+    func day07() {
+        var locations = [
+            "A": Advent2026Day07.Location(line: "A is at 10606,13707"),
+            "B": Advent2026Day07.Location(line: "B is +17,-161 from A"),
+            "C": Advent2026Day07.Location(line: "C is -91,+60 from D"),
+            "E": Advent2026Day07.Location(line: "E is at 10379,13888"),
+            "G": Advent2026Day07.Location(line: "G is +0,-0 from H"),
+            "SHOVEL": Advent2026Day07.Location(line: "SHOVEL is between F and C"),
+            "F": Advent2026Day07.Location(line: "F is at 9960,13817"),
+            "D": Advent2026Day07.Location(line: "D is between E and B"),
+        ]
+        var result = Advent2026Day07.solvePart1(locations: &locations)
+        #expect(result == .init(x: 10185, y: 13797))
+    }
+}
