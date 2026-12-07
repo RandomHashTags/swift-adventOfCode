@@ -1,6 +1,5 @@
 
 import struct FoundationEssentials.Data
-import OrderedCollections
 import Utilities
 
 package struct Advent2026Day04: AdventDayProtocol {
