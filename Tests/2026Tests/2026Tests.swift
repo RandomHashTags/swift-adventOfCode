@@ -1,5 +1,6 @@
 
 import AOC2026
+import FoundationEssentials
 import Testing
 
 @Suite
@@ -131,5 +132,22 @@ extension Tests2026 {
 
         result = Advent2026Day08.solvePart2(seed: "abcde", passwordStart: 60, passwordLength: 8)
         #expect(result == "edebcaac")
+    }
+}
+
+// MARK: day09
+extension Tests2026 {
+    @Test
+    func day09() {
+        var result = Advent2026Day09.solvePart1(mainboard:
+"""
+...#..
+......
+F...F.
+L..7..
+......
+...#..
+""".data(using: .utf8)!)
+        #expect(result == 290521)
     }
 }
