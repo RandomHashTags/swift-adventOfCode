@@ -128,5 +128,8 @@ extension Tests2026 {
     func day08() {
         var result = Advent2026Day08.solvePart1(seed: "abcde", passwordStart: 60, passwordLength: 8)
         #expect(result == "dceacbed")
+
+        result = Advent2026Day08.solvePart2(seed: "abcde", passwordStart: 60, passwordLength: 8)
+        #expect(result == "edebcaac")
     }
 }
