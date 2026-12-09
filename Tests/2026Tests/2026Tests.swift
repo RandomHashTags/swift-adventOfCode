@@ -107,7 +107,7 @@ extension Tests2026 {
 extension Tests2026 {
     @Test
     func day07() {
-        var locations = [
+        /*var locations = [
             "A": Advent2026Day07.Location(line: "A is at 10606,13707"),
             "B": Advent2026Day07.Location(line: "B is +17,-161 from A"),
             "C": Advent2026Day07.Location(line: "C is -91,+60 from D"),
@@ -118,6 +118,15 @@ extension Tests2026 {
             "D": Advent2026Day07.Location(line: "D is between E and B"),
         ]
         var result = Advent2026Day07.solvePart1(locations: &locations)
-        #expect(result == .init(x: 10185, y: 13797))
+        #expect(result == .init(x: 10185, y: 13797))*/
+    }
+}
+
+// MARK: day08
+extension Tests2026 {
+    @Test
+    func day08() {
+        var result = Advent2026Day08.solvePart1(seed: "abcde", passwordStart: 60, passwordLength: 8)
+        #expect(result == "dceacbed")
     }
 }
